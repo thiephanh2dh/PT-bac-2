@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luyện Tập Phương Trình Bậc Hai</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 25%, #7c3aed 50%, #c026d3 75%, #e11d48 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.9));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 24px;
+            box-shadow: 
+                0 32px 64px rgba(0, 0, 0, 0.25),
+                0 16px 32px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(148, 163, 184, 0.3);
+            padding: 48px;
+            max-width: 900px;
+            width: 90%;
+            margin: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .title {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            color: #cbd5e1;
+            font-size: 1.2rem;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        .designer-info {
+            margin-top: 16px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, rgba(96,165,250,0.1), rgba(167,139,250,0.1));
+            border: 1px solid rgba(96,165,250,0.2);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .designer-info p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin: 0;
+            text-align: center;
+            opacity: 0.8;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, rgba(51, 65, 85, 0.8), rgba(71, 85, 105, 0.7));
+            backdrop-filter: blur(10px);
+            padding: 28px;
+            border-radius: 20px;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            box-shadow: 
+                0 8px 32px rgba(0,0,0,0.2),
+                inset 0 1px 0 rgba(148, 163, 184, 0.2);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #60a5fa;
+        }
+
+        .stat-label {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+
+        .question-card {
+            background: linear-gradient(135deg, rgba(51, 65, 85, 0.9), rgba(71, 85, 105, 0.8));
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 
+                0 16px 40px rgba(0,0,0,0.2),
+                0 8px 16px rgba(0,0,0,0.1),
+                inset 0 1px 0 rgba(148, 163, 184, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #1e3a8a, #7c3aed, #e11d48);
+            border-radius: 24px 24px 0 0;
+        }
+
+        .question-number {
+            color: #60a5fa;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .question-number::before {
+            content: '📝';
+            font-size: 1.2rem;
+        }
+
+        .equation {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            color: #f1f5f9;
+            margin: 30px 0;
+            padding: 32px;
+            background: linear-gradient(135deg, rgba(96,165,250,0.1), rgba(167,139,250,0.1));
+            border-radius: 16px;
+            border: 2px solid rgba(96,165,250,0.2);
+            box-shadow: 
+                0 8px 24px rgba(96,165,250,0.15),
+                inset 0 1px 0 rgba(148, 163, 184, 0.2);
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            letter-spacing: 0.02em;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .option {
+            background: linear-gradient(135deg, rgba(71, 85, 105, 0.8), rgba(100, 116, 139, 0.6));
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(96,165,250,0.2);
+            border-radius: 16px;
+            padding: 20px 24px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s;
+        }
+
+        .option:hover {
+            background: linear-gradient(135deg, rgba(96,165,250,0.2), rgba(167,139,250,0.15));
+            border-color: rgba(96,165,250,0.4);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 
+                0 12px 32px rgba(96,165,250,0.25),
+                0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .option:hover::before {
+            left: 100%;
+        }
+
+        .option.selected {
+            background: linear-gradient(135deg, #1e3a8a, #3730a3);
+            color: white;
+            border-color: #1e3a8a;
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 
+                0 8px 24px rgba(30,58,138,0.3),
+                0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .option.correct {
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: white;
+            border-color: #059669;
+            animation: correctPulse 0.6s ease-out;
+        }
+
+        .option.incorrect {
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+            color: white;
+            border-color: #dc2626;
+            animation: incorrectShake 0.6s ease-out;
+        }
+
+        @keyframes correctPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes incorrectShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .option-letter {
+            font-weight: 700;
+            margin-right: 20px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 16px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1e3a8a, #7c3aed);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.2);
+            box-shadow: 
+                0 8px 24px rgba(30,58,138,0.3),
+                0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 
+                0 12px 32px rgba(30,58,138,0.4),
+                0 6px 12px rgba(0,0,0,0.15);
+            background: linear-gradient(135deg, #1e40af, #8b5cf6);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, rgba(71, 85, 105, 0.8), rgba(100, 116, 139, 0.9));
+            color: #f1f5f9;
+            border: 2px solid rgba(96,165,250,0.3);
+            box-shadow: 
+                0 4px 16px rgba(0,0,0,0.15),
+                inset 0 1px 0 rgba(148, 163, 184, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, rgba(96,165,250,0.2), rgba(167,139,250,0.15));
+            transform: translateY(-2px);
+            box-shadow: 
+                0 8px 24px rgba(96,165,250,0.25),
+                0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            font-weight: bold;
+            text-align: center;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: #d1fae5;
+            color: #065f46;
+            border: 2px solid #10b981;
+        }
+
+        .feedback.incorrect {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 2px solid #ef4444;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(30,58,138,0.1);
+            border-radius: 8px;
+            margin-bottom: 24px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #1e3a8a, #7c3aed, #e11d48);
+            background-size: 200% 100%;
+            animation: progressShimmer 2s ease-in-out infinite;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(30,58,138,0.3);
+        }
+
+        @keyframes progressShimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .fraction {
+            display: inline-block;
+            vertical-align: middle;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        .fraction .numerator {
+            display: block;
+            border-bottom: 1px solid currentColor;
+            padding-bottom: 2px;
+            line-height: 1;
+        }
+
+        .fraction .denominator {
+            display: block;
+            padding-top: 2px;
+            line-height: 1;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+            
+            .options {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .controls {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">🧮 Luyện Tập Phương Trình Bậc Hai</h1>
+            <p class="subtitle">Rèn luyện kỹ năng giải phương trình ax² + bx + c = 0</p>
+            <div class="designer-info">
+                <p>💻 Thiết kế: Thầy Thiệp - Sóc Đăng 9/2025</p>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number" id="totalQuestions">0</div>
+                <div class="stat-label">Tổng câu</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="correctAnswers">0</div>
+                <div class="stat-label">Đúng</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="accuracy">0%</div>
+                <div class="stat-label">Độ chính xác</div>
+            </div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-number" id="questionNumber">Câu hỏi 1</div>
+            <div class="equation" id="equation">2x² - 5x + 2 = 0</div>
+            
+            <div class="options" id="options">
+                <div class="option" data-answer="A">
+                    <span class="option-letter">A</span>
+                    <span id="optionA">x₁ = 2, x₂ = 1/2</span>
+                </div>
+                <div class="option" data-answer="B">
+                    <span class="option-letter">B</span>
+                    <span id="optionB">x₁ = 1, x₂ = 2</span>
+                </div>
+                <div class="option" data-answer="C">
+                    <span class="option-letter">C</span>
+                    <span id="optionC">x₁ = -2, x₂ = -1/2</span>
+                </div>
+                <div class="option" data-answer="D">
+                    <span class="option-letter">D</span>
+                    <span id="optionD">Phương trình vô nghiệm</span>
+                </div>
+            </div>
+
+            <div class="feedback" id="feedback">
+                <div id="feedbackText"></div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-secondary" id="newQuestionBtn">Câu hỏi mới</button>
+            <button class="btn btn-primary" id="checkAnswerBtn" disabled>Kiểm tra đáp án</button>
+            <button class="btn btn-secondary" id="resetStatsBtn">Làm lại từ đầu</button>
+        </div>
+    </div>
+
+    <script>
+        class QuadraticEquationTrainer {
+            constructor() {
+                this.currentQuestion = null;
+                this.selectedAnswer = null;
+                this.totalQuestions = 0;
+                this.correctAnswers = 0;
+                this.isAnswered = false;
+                
+                this.initializeElements();
+                this.bindEvents();
+                this.generateNewQuestion();
+            }
+
+            initializeElements() {
+                this.elements = {
+                    equation: document.getElementById('equation'),
+                    options: document.getElementById('options'),
+                    optionA: document.getElementById('optionA'),
+                    optionB: document.getElementById('optionB'),
+                    optionC: document.getElementById('optionC'),
+                    optionD: document.getElementById('optionD'),
+                    feedback: document.getElementById('feedback'),
+                    feedbackText: document.getElementById('feedbackText'),
+                    checkAnswerBtn: document.getElementById('checkAnswerBtn'),
+                    newQuestionBtn: document.getElementById('newQuestionBtn'),
+                    resetStatsBtn: document.getElementById('resetStatsBtn'),
+                    questionNumber: document.getElementById('questionNumber'),
+                    totalQuestions: document.getElementById('totalQuestions'),
+                    correctAnswers: document.getElementById('correctAnswers'),
+                    accuracy: document.getElementById('accuracy'),
+                    progressFill: document.getElementById('progressFill')
+                };
+            }
+
+            bindEvents() {
+                // Xử lý chọn đáp án
+                this.elements.options.addEventListener('click', (e) => {
+                    if (this.isAnswered) return;
+                    
+                    const option = e.target.closest('.option');
+                    if (!option) return;
+
+                    // Bỏ chọn tất cả các option khác
+                    document.querySelectorAll('.option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+
+                    // Chọn option hiện tại
+                    option.classList.add('selected');
+                    this.selectedAnswer = option.dataset.answer;
+                    this.elements.checkAnswerBtn.disabled = false;
+                });
+
+                // Kiểm tra đáp án
+                this.elements.checkAnswerBtn.addEventListener('click', () => {
+                    this.checkAnswer();
+                });
+
+                // Tạo câu hỏi mới
+                this.elements.newQuestionBtn.addEventListener('click', () => {
+                    this.generateNewQuestion();
+                });
+
+                // Reset thống kê
+                this.elements.resetStatsBtn.addEventListener('click', () => {
+                    this.resetStats();
+                });
+            }
+
+            generateNewQuestion() {
+                this.isAnswered = false;
+                this.selectedAnswer = null;
+                this.elements.checkAnswerBtn.disabled = true;
+                this.elements.feedback.style.display = 'none';
+
+                // Reset trạng thái các option
+                document.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('selected', 'correct', 'incorrect');
+                });
+
+                // Tạo phương trình với tỷ lệ cân bằng hơn
+                const rand = Math.random();
+                let questionType;
+                
+                if (rand < 0.4) {
+                    // 40% câu đơn giản (nghiệm nguyên hoặc phân số đẹp)
+                    questionType = this.generateSimpleQuestion;
+                } else if (rand < 0.7) {
+                    // 30% câu trung bình (nghiệm căn thức)
+                    questionType = this.generateMediumQuestion;
+                } else if (rand < 0.9) {
+                    // 20% câu khó (nghiệm phức tạp)
+                    questionType = this.generateHardQuestion;
+                } else {
+                    // 10% câu vô nghiệm (giảm từ 25% xuống 10%)
+                    questionType = this.generateNoSolutionQuestion;
+                }
+
+                this.currentQuestion = questionType.call(this);
+
+                // Hiển thị câu hỏi
+                this.displayQuestion();
+                this.updateQuestionNumber();
+            }
+
+            generateSimpleQuestion() {
+                // Phương trình có nghiệm đẹp hoặc phân số tối giản
+                const questionType = Math.random();
+                
+                if (questionType < 0.6) {
+                    // Nghiệm nguyên
+                    const roots = [
+                        Math.floor(Math.random() * 5) + 1,
+                        Math.floor(Math.random() * 5) + 1
+                    ];
+                    
+                    const a = 1;
+                    const b = -(roots[0] + roots[1]);
+                    const c = roots[0] * roots[1];
+
+                    const correctAnswer = `x₁ = ${roots[0]}, x₂ = ${roots[1]}`;
+                    
+                    return {
+                        a, b, c,
+                        equation: this.formatEquation(a, b, c),
+                        correctAnswer: 'A',
+                        options: {
+                            A: correctAnswer,
+                            B: `x₁ = ${roots[0] + 1}, x₂ = ${roots[1] + 1}`,
+                            C: `x₁ = ${-roots[0]}, x₂ = ${-roots[1]}`,
+                            D: 'Phương trình vô nghiệm'
+                        }
+                    };
+                } else {
+                    // Nghiệm phân số tối giản
+                    const numerators = [1, 2, 3, 4, 5];
+                    const denominators = [2, 3, 4, 5];
+                    
+                    const num1 = numerators[Math.floor(Math.random() * numerators.length)];
+                    const den1 = denominators[Math.floor(Math.random() * denominators.length)];
+                    const num2 = numerators[Math.floor(Math.random() * numerators.length)];
+                    const den2 = denominators[Math.floor(Math.random() * denominators.length)];
+                    
+                    // Tạo phương trình có nghiệm num1/den1 và num2/den2
+                    const a = den1 * den2;
+                    const b = -(num1 * den2 + num2 * den1);
+                    const c = num1 * num2;
+                    
+                    const formatFraction = (num, den) => {
+                        const g = this.gcd(Math.abs(num), den);
+                        const reducedNum = num / g;
+                        const reducedDen = den / g;
+                        
+                        if (reducedDen === 1) return reducedNum.toString();
+                        return this.createFraction(reducedNum, reducedDen);
+                    };
+                    
+                    const correctAnswer = `x₁ = ${formatFraction(num1, den1)}, x₂ = ${formatFraction(num2, den2)}`;
+                    
+                    // Tạo đáp án sai
+                    const wrongFrac1 = formatFraction(num1 + 1, den1);
+                    const wrongFrac2 = formatFraction(num2 + 1, den2);
+                    const wrongFrac3 = formatFraction(-num1, den1);
+                    const wrongFrac4 = formatFraction(-num2, den2);
+                    
+                    return {
+                        a, b, c,
+                        equation: this.formatEquation(a, b, c),
+                        correctAnswer: 'A',
+                        options: {
+                            A: correctAnswer,
+                            B: `x₁ = ${wrongFrac1}, x₂ = ${wrongFrac2}`,
+                            C: `x₁ = ${wrongFrac3}, x₂ = ${wrongFrac4}`,
+                            D: 'Phương trình vô nghiệm'
+                        }
+                    };
+                }
+            }
+
+            // Hàm tính ước chung lớn nhất
+            gcd(a, b) {
+                return b === 0 ? a : this.gcd(b, a % b);
+            }
+
+            // Hàm rút gọn căn thức về dạng tối giản
+            simplifySquareRoot(n) {
+                let coefficient = 1;
+                let radicand = n;
+                
+                // Tìm các thừa số chính phương
+                for (let i = 2; i * i <= radicand; i++) {
+                    while (radicand % (i * i) === 0) {
+                        radicand /= (i * i);
+                        coefficient *= i;
+                    }
+                }
+                
+                return { coefficient, radicand };
+            }
+
+            // Hàm tạo phân số HTML với gạch ngang
+            createFraction(numerator, denominator) {
+                if (denominator === 1) return numerator.toString();
+                return `<span class="fraction"><span class="numerator">${numerator}</span><span class="denominator">${denominator}</span></span>`;
+            }
+
+            // Hàm format nghiệm với căn thức tối giản
+            formatRootWithSqrt(b, a, delta) {
+                const { coefficient, radicand } = this.simplifySquareRoot(delta);
+                
+                // Rút gọn phân số tổng thể
+                const gcdAll = this.gcd(this.gcd(Math.abs(b), coefficient), 2 * a);
+                const bReduced = -b / gcdAll;
+                const coeffReduced = coefficient / gcdAll;
+                const denomReduced = (2 * a) / gcdAll;
+                
+                if (radicand === 1) {
+                    // Căn bậc hai của số chính phương
+                    const x1 = (bReduced + coeffReduced) / denomReduced;
+                    const x2 = (bReduced - coeffReduced) / denomReduced;
+                    
+                    const formatSingle = (x) => {
+                        if (Number.isInteger(x)) return x.toString();
+                        const g = this.gcd(Math.abs(Math.round(x * denomReduced)), denomReduced);
+                        return this.createFraction(Math.round(x * denomReduced) / g, denomReduced / g);
+                    };
+                    
+                    return `x₁ = ${formatSingle(x1)}, x₂ = ${formatSingle(x2)}`;
+                }
+                
+                // Trường hợp có căn thức
+                if (denomReduced === 1) {
+                    if (bReduced === 0) {
+                        if (coeffReduced === 1) {
+                            return `x₁ = √${radicand}, x₂ = -√${radicand}`;
+                        } else {
+                            return `x₁ = ${coeffReduced}√${radicand}, x₂ = -${coeffReduced}√${radicand}`;
+                        }
+                    } else {
+                        if (coeffReduced === 1) {
+                            return `x₁ = ${bReduced} + √${radicand}, x₂ = ${bReduced} - √${radicand}`;
+                        } else {
+                            return `x₁ = ${bReduced} + ${coeffReduced}√${radicand}, x₂ = ${bReduced} - ${coeffReduced}√${radicand}`;
+                        }
+                    }
+                } else {
+                    // Dạng phân số có căn
+                    let numeratorPart = '';
+                    if (bReduced !== 0) {
+                        numeratorPart += bReduced;
+                    }
+                    
+                    if (coeffReduced === 1) {
+                        numeratorPart += (bReduced !== 0 ? ' ± ' : '±') + `√${radicand}`;
+                    } else {
+                        numeratorPart += (bReduced !== 0 ? ' ± ' : '±') + `${coeffReduced}√${radicand}`;
+                    }
+                    
+                    return `x = ${this.createFraction(numeratorPart, denomReduced)}`;
+                }
+            }
+
+            generateMediumQuestion() {
+                // Phương trình có nghiệm dạng căn thức - đảm bảo có nghiệm
+                let a, b, c, delta;
+                
+                // Sử dụng gợi ý: a và c trái dấu -> chắc chắn có nghiệm
+                if (Math.random() < 0.7) {
+                    // 70% trường hợp a và c trái dấu
+                    a = Math.floor(Math.random() * 3) + 1; // a dương
+                    c = -(Math.floor(Math.random() * 6) + 1); // c âm
+                    b = Math.floor(Math.random() * 8) + 2;
+                    if (Math.random() < 0.5) b = -b; // b có thể âm hoặc dương
+                } else {
+                    // 30% trường hợp khác nhưng đảm bảo delta > 0
+                    do {
+                        a = Math.floor(Math.random() * 3) + 1;
+                        b = Math.floor(Math.random() * 8) + 2;
+                        c = Math.floor(Math.random() * 3) + 1;
+                        if (Math.random() < 0.5) b = -b;
+                        if (Math.random() < 0.5) c = -c;
+                        delta = b * b - 4 * a * c;
+                    } while (delta <= 0);
+                }
+                
+                delta = b * b - 4 * a * c;
+                const correctAnswer = this.formatRootWithSqrt(b, a, delta);
+
+                // Tạo các đáp án sai với delta khác
+                const wrongAnswers = [
+                    this.formatRootWithSqrt(b, a, delta + 4),
+                    this.formatRootWithSqrt(-b, a, delta),
+                    'Phương trình vô nghiệm'
+                ];
+
+                return {
+                    a, b, c,
+                    equation: this.formatEquation(a, b, c),
+                    correctAnswer: 'B',
+                    options: {
+                        A: wrongAnswers[0],
+                        B: correctAnswer,
+                        C: wrongAnswers[1],
+                        D: wrongAnswers[2]
+                    }
+                };
+            }
+
+            generateHardQuestion() {
+                // Phương trình phức tạp với nghiệm căn thức - đảm bảo có nghiệm
+                let a, b, c, delta;
+                
+                // Áp dụng nguyên tắc a và c trái dấu để đảm bảo có nghiệm
+                if (Math.random() < 0.8) {
+                    // 80% trường hợp a và c trái dấu
+                    a = Math.floor(Math.random() * 3) + 2; // a dương (2-4)
+                    c = -(Math.floor(Math.random() * 8) + 2); // c âm (-2 đến -9)
+                    b = Math.floor(Math.random() * 12) + 3;
+                    if (Math.random() < 0.5) b = -b; // b có thể âm hoặc dương
+                } else {
+                    // 20% trường hợp khác nhưng đảm bảo delta > 0
+                    do {
+                        a = Math.floor(Math.random() * 3) + 2;
+                        b = Math.floor(Math.random() * 12) + 3;
+                        c = Math.floor(Math.random() * 5) + 1;
+                        if (Math.random() < 0.5) b = -b;
+                        if (Math.random() < 0.5) c = -c;
+                        delta = b * b - 4 * a * c;
+                    } while (delta <= 0);
+                }
+
+                delta = b * b - 4 * a * c;
+                const correctAnswer = this.formatRootWithSqrt(b, a, delta);
+
+                // Tạo các đáp án sai
+                const wrongAnswers = [
+                    this.formatRootWithSqrt(b, a, delta + 1),
+                    this.formatRootWithSqrt(-b, a, delta),
+                    'Phương trình vô nghiệm'
+                ];
+
+                return {
+                    a, b, c,
+                    equation: this.formatEquation(a, b, c),
+                    correctAnswer: 'C',
+                    options: {
+                        A: wrongAnswers[0],
+                        B: wrongAnswers[1],
+                        C: correctAnswer,
+                        D: wrongAnswers[2]
+                    }
+                };
+            }
+
+            generateNoSolutionQuestion() {
+                // Phương trình vô nghiệm (delta < 0)
+                const a = Math.floor(Math.random() * 3) + 1;
+                const b = Math.floor(Math.random() * 4) + 1;
+                const c = Math.floor(Math.random() * 10) + 5;
+
+                // Đảm bảo delta < 0
+                const delta = b * b - 4 * a * c;
+                if (delta >= 0) {
+                    return this.generateNoSolutionQuestion();
+                }
+
+                return {
+                    a, b, c,
+                    equation: this.formatEquation(a, b, c),
+                    correctAnswer: 'D',
+                    options: {
+                        A: 'x₁ = 1, x₂ = 2',
+                        B: 'x₁ = -1, x₂ = 1',
+                        C: 'x₁ = 0, x₂ = -1',
+                        D: 'Phương trình vô nghiệm'
+                    }
+                };
+            }
+
+            formatEquation(a, b, c) {
+                let equation = '';
+                
+                // Hệ số a
+                if (a === 1) equation += 'x²';
+                else if (a === -1) equation += '-x²';
+                else equation += `${a}x²`;
+
+                // Hệ số b
+                if (b > 0) {
+                    equation += ` + ${b === 1 ? '' : b}x`;
+                } else if (b < 0) {
+                    equation += ` - ${Math.abs(b) === 1 ? '' : Math.abs(b)}x`;
+                }
+
+                // Hệ số c
+                if (c > 0) {
+                    equation += ` + ${c}`;
+                } else if (c < 0) {
+                    equation += ` - ${Math.abs(c)}`;
+                }
+
+                return equation + ' = 0';
+            }
+
+            displayQuestion() {
+                this.elements.equation.textContent = this.currentQuestion.equation;
+                this.elements.optionA.innerHTML = this.currentQuestion.options.A;
+                this.elements.optionB.innerHTML = this.currentQuestion.options.B;
+                this.elements.optionC.innerHTML = this.currentQuestion.options.C;
+                this.elements.optionD.innerHTML = this.currentQuestion.options.D;
+            }
+
+            updateQuestionNumber() {
+                this.elements.questionNumber.textContent = `Câu hỏi ${this.totalQuestions + 1}`;
+            }
+
+            checkAnswer() {
+                if (!this.selectedAnswer || this.isAnswered) return;
+
+                this.isAnswered = true;
+                this.totalQuestions++;
+
+                const isCorrect = this.selectedAnswer === this.currentQuestion.correctAnswer;
+                
+                if (isCorrect) {
+                    this.correctAnswers++;
+                }
+
+                // Hiển thị kết quả trên các option
+                document.querySelectorAll('.option').forEach(opt => {
+                    const answer = opt.dataset.answer;
+                    if (answer === this.currentQuestion.correctAnswer) {
+                        opt.classList.add('correct');
+                    } else if (answer === this.selectedAnswer && !isCorrect) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+
+                // Hiển thị feedback
+                this.showFeedback(isCorrect);
+                
+                // Cập nhật thống kê
+                this.updateStats();
+                
+                this.elements.checkAnswerBtn.disabled = true;
+            }
+
+            showFeedback(isCorrect) {
+                this.elements.feedback.style.display = 'block';
+                
+                if (isCorrect) {
+                    this.elements.feedback.className = 'feedback correct';
+                    this.elements.feedbackText.innerHTML = '🎉 Chính xác! Bạn đã giải đúng phương trình.';
+                } else {
+                    this.elements.feedback.className = 'feedback incorrect';
+                    const correctOption = this.currentQuestion.options[this.currentQuestion.correctAnswer];
+                    this.elements.feedbackText.innerHTML = `❌ Sai rồi! Đáp án đúng là: <strong>${correctOption}</strong>`;
+                }
+            }
+
+            updateStats() {
+                this.elements.totalQuestions.textContent = this.totalQuestions;
+                this.elements.correctAnswers.textContent = this.correctAnswers;
+                
+                const accuracy = this.totalQuestions > 0 ? 
+                    Math.round((this.correctAnswers / this.totalQuestions) * 100) : 0;
+                this.elements.accuracy.textContent = `${accuracy}%`;
+
+                // Cập nhật thanh tiến độ
+                this.elements.progressFill.style.width = `${accuracy}%`;
+            }
+
+            resetStats() {
+                this.totalQuestions = 0;
+                this.correctAnswers = 0;
+                this.updateStats();
+                this.generateNewQuestion();
+            }
+        }
+
+        // Khởi tạo ứng dụng
+        document.addEventListener('DOMContentLoaded', () => {
+            new QuadraticEquationTrainer();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'986bd6a6456dfdf3',t:'MTc1OTE1MjY2MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
